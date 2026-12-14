@@ -1,8 +1,8 @@
 # My First AI Agent Maya
 
 A local-only website assistant for the fictional **Example Design Studio**, starring
-**Maya**, the studio's friendly chat assistant. This
-repository currently contains **Stage 0 + B0 + B1 + B2 + B3**: the foundation, visitor
+**Maya**, the studio's friendly chat assistant. This repository currently contains
+**Stage 0 + B0 + B1 + B2 + B3**: the foundation, visitor
 enquiry form and administrator inbox, plus the document dashboard and a chat assistant
 that answers from administrator-published documents. B4/B5
 (recovery, reindex/reset, evaluation) come later.
@@ -24,6 +24,38 @@ The product source of truth is [`docs/PRD.md`](docs/PRD.md). Decisions are in
 
 Everything runs on `127.0.0.1:8000` with SQLite. No email is sent, no analytics or
 remote assets are loaded, and Ollama cloud is disabled.
+
+## About Maya
+
+Maya is the assistant visitors actually talk to. She is designed to feel like a
+helpful person on the studio's front desk, not a search box:
+
+- **She introduces herself first.** The chat opens with “Hi there! I'm Maya, the
+  studio assistant. What's your name?” — and she remembers the name for the rest of
+  the conversation, using it naturally (“Lovely to meet you, Ada!”).
+- **Small talk is instant.** Greetings, “how are you?”, thanks and goodbyes are
+  handled straight away without waiting for the AI model, so the conversation
+  flows before any real question is asked.
+- **Substantive answers stay grounded.** Questions about services, packages,
+  prices and timelines are answered only from documents the administrator has
+  published on the documents page. If the published material doesn't cover
+  something, Maya says so honestly and offers the enquiry form — she never
+  invents an answer.
+- **No sources on show.** Visitors see the answer itself as a plain chat bubble;
+  where the answer came from is checked quietly behind the scenes (decision
+  I28 in [`docs/decisions.md`](docs/decisions.md)).
+- **Private and temporary.** Maya runs entirely on this computer with a local
+  Ollama model (`qwen3:1.7b`, with `nomic-embed-text:v1.5` for document search).
+  Conversations live only in memory and expire after 30 minutes idle — nothing
+  is stored, sent, or analysed anywhere else.
+
+## Screenshots
+
+| The revamped homepage | Maya answering a visitor's question |
+|---|---|
+| ![Example Design Studio homepage with hero and a preview of Maya's chat](docs/screenshots/homepage.png) | ![Maya chat panel answering what the Website Starter package costs, with no source shown](docs/screenshots/maya-chat.png) |
+| Packages with published starting prices | On mobile |
+| ![Packages section showing Website Starter and Website Growth starting prices](docs/screenshots/packages.png) | ![Homepage on a phone-sized screen](docs/screenshots/mobile.png) |
 
 ## Requirements
 
