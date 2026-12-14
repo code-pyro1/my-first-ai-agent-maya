@@ -1,0 +1,104 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Teach the assistant — StudioGuide admin{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Teach the website assistant</h1>
+    <p class="muted">
+      Give the assistant a studio file to learn from — for example a price list, a services
+      document or a project guide. The robot reads it, learns it, and only answers from it
+      after <strong>you</strong> press the green “Show to visitors” button in Step&nbsp;5.
+      Until then, nobody except you can see it.
+    </p>
+  </div>
+</div>
+
+<nav class="how-steps" aria-label="How teaching the assistant works">
+  <ol>
+    <li><span class="how-steps__num" aria-hidden="true">1</span> Pick a file</li>
+    <li><span class="how-steps__num" aria-hidden="true">2</span> Press Upload</li>
+    <li><span class="how-steps__num" aria-hidden="true">3</span> Robot reads &amp; learns</li>
+    <li><span class="how-steps__num" aria-hidden="true">4</span> Check the words</li>
+    <li><span class="how-steps__num" aria-hidden="true">5</span> Press “Show to visitors”</li>
+    <li><span class="how-steps__num" aria-hidden="true">6</span> Ask on the homepage</li>
+  </ol>
+</nav>
+
+<div class="alert alert--error" data-doc-error role="alert" hidden></div>
+<div class="alert alert--success" data-doc-success role="status" hidden>
+  <span data-doc-success-text></span>
+  <a href="/" data-doc-success-link hidden>Ask the assistant on the homepage&nbsp;→</a>
+</div>
+
+<section class="card" aria-labelledby="upload-title">
+  <h2 id="upload-title">Steps 1–2: Add a file for the assistant to learn</h2>
+  <form data-upload-form novalidate>
+    <div class="field">
+      <label for="doc-file"><strong>Step 1 — Choose a file</strong> (PDF with readable text, Word document, or text file; one file, up to 10&nbsp;MB)</label>
+      <input id="doc-file" name="file" type="file" accept=".pdf,.docx,.txt">
+      <p class="chosen-file" data-chosen-file hidden>
+        ✔ You chose: <strong data-chosen-name></strong> (<span data-chosen-size></span>).
+        Good — now Step&nbsp;2, then press the big button.
+      </p>
+      <p class="hint">First time? The demo file <code>demo/studio-services.txt</code> in the project folder is a good one to try.</p>
+    </div>
+
+    <div class="field">
+      <label for="doc-title"><strong>Step 2 — Give it a name</strong></label>
+      <input id="doc-title" name="title" type="text" maxlength="120"
+             placeholder="e.g. Services and packages">
+      <p class="hint">We fill this in from the file name for you — change it if you like. Visitors see this name next to answers that use this file.</p>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="button button--large" data-upload-submit>Upload and teach the assistant&nbsp;→</button>
+    </div>
+
+    <div class="alert alert--error" data-form-error role="alert" hidden></div>
+
+    <div class="upload-status" data-upload-status role="status" aria-live="polite" hidden>
+      <p class="upload-status__title"><strong>What is happening now:</strong></p>
+      <ul>
+        <li data-step="send"><span class="upload-status__mark" aria-hidden="true">•</span> Sending your file into the app…</li>
+        <li data-step="read"><span class="upload-status__mark" aria-hidden="true">•</span> Step 3a: the robot reads the words out of your file…</li>
+        <li data-step="learn"><span class="upload-status__mark" aria-hidden="true">•</span> Step 3b: the robot learns the words, so it can find them when a visitor asks…</li>
+        <li data-step="saved"><span class="upload-status__mark" aria-hidden="true">•</span> Saved safely in the knowledge box. Nobody can see it yet — that is Step 5.</li>
+      </ul>
+      <p class="hint">Keep this page open. The document card below updates by itself every few seconds.</p>
+      <p class="upload-status__done" data-upload-done hidden>
+        ✔ <strong>Done learning!</strong> Now scroll to your document: check the words (Step&nbsp;4),
+        then press the green <strong>Show to visitors</strong> button (Step&nbsp;5).
+      </p>
+    </div>
+  </form>
+</section>
+
+<section aria-labelledby="documents-title" class="documents-section">
+  <h2 id="documents-title">Your documents</h2>
+  <p class="hint" data-doc-count></p>
+  <div data-documents-list>
+    <p class="muted">Loading your documents…</p>
+  </div>
+</section>
+
+<section aria-labelledby="preview-title" class="documents-section" data-preview-section hidden>
+  <h2 id="preview-title">Step 4: Check the words the robot learned</h2>
+  <p class="muted">
+    This is the exact text the assistant may quote to visitors. If anything looks wrong,
+    do not publish — delete the document and upload a corrected file instead.
+  </p>
+  <p class="hint" data-preview-meta></p>
+  <div data-preview-body></div>
+  <div class="form-actions" data-preview-nav hidden>
+    <button type="button" class="button button--secondary button--small" data-preview-prev>← Earlier words</button>
+    <span class="small muted" data-preview-page></span>
+    <button type="button" class="button button--secondary button--small" data-preview-next>Later words →</button>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/admin_documents.js" defer></script>
+{% endblock %}

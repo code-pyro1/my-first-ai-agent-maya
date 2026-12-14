@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Example Design Studio{% endblock %}</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/app.css">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">ED</span>
+        <span class="brand__name">Example Design Studio</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        {% block nav %}
+        <a href="/#services">Services</a>
+        <a href="/#packages">Packages</a>
+        <a href="/#process">Process</a>
+        <a href="/#about">About</a>
+        <span class="demo-label">{{ demo_label }}</span>
+        <a href="/enquiry">Make an enquiry</a>
+        {% endblock %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p><span class="demo-label">{{ demo_label }}</span></p>
+      <p>Example Design Studio is invented for this learning project. No email is sent by this demo. Enquiries are stored in the administrator inbox only.</p>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

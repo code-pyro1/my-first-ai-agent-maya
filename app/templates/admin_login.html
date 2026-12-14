@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrator sign-in — StudioGuide</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">ED</span>
+        <span class="brand__name">Example Design Studio</span>
+      </a>
+      <span class="demo-label">Fictional learning demo</span>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <div class="login-wrap">
+      <div class="card">
+        <h1>Administrator sign-in</h1>
+        <p class="muted">Local access only. Sign in to review saved enquiries and diagnostics.</p>
+
+        <form data-login-form novalidate>
+          <div class="alert alert--error" data-login-error role="alert" hidden></div>
+
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" type="text" autocomplete="username"
+                   maxlength="64" required>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password"
+                   maxlength="1024" required>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="button" data-login-submit>Sign in</button>
+          </div>
+        </form>
+
+        <p class="hint">
+          Credentials are created from the terminal with <code>python -m app.cli create-admin</code>.
+          Password reset uses <code>python -m app.cli reset-admin-password</code> on this computer.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/common.js" defer></script>
+  <script src="/static/js/admin_login.js" defer></script>
+</body>
+</html>

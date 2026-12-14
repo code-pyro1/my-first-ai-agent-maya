@@ -1,0 +1,66 @@
+{% extends "base_admin.html" %}
+
+{% block title %}System diagnostics — StudioGuide admin{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>System</h1>
+    <p class="muted">Readiness from the running application. No secrets, passwords or enquiry text appear here.</p>
+  </div>
+  <a class="button button--secondary button--small" href="/admin/system">Refresh</a>
+</div>
+
+<div class="diagnostic-grid">
+  <div class="card diagnostic-card">
+    <h2>Application</h2>
+    <div class="status-line"><span>Mode</span><strong>{{ settings.mode }}</strong></div>
+    <div class="status-line"><span>Origin</span><strong>{{ settings.origin }}</strong></div>
+    <div class="status-line"><span>Enquiry retention</span><strong>{{ settings.enquiry_retention_days }} days</strong></div>
+    <div class="status-line"><span>Question deadline</span><strong>{{ settings.generation_timeout_seconds }} seconds</strong></div>
+  </div>
+
+  <div class="card diagnostic-card">
+    <h2>Storage</h2>
+    <div class="status-line">
+      <span>Data directory</span>
+      <strong class="{{ 'status-ok' if storage.writable else 'status-bad' }}">{{ 'writable' if storage.writable else 'not writable' }}</strong>
+    </div>
+    <div class="status-line"><span>Database</span><strong>{{ storage.database }}</strong></div>
+    <div class="status-line"><span>Free disk</span><strong>{{ human_bytes(storage.free_bytes) }}</strong></div>
+    <p class="hint">Local private directory: {{ storage.data_dir }}</p>
+  </div>
+
+  <div class="card diagnostic-card">
+    <h2>Local models</h2>
+    <div class="status-line">
+      <span>Ollama service</span>
+      <strong class="{{ 'status-ok' if models.reachable else 'status-warn' }}">{{ 'reachable' if models.reachable else 'unavailable' }}</strong>
+    </div>
+    <div class="status-line">
+      <span>{{ models.generation_model }}</span>
+      <strong class="{{ 'status-ok' if models.generation_present else 'status-warn' }}">{{ 'present' if models.generation_present else 'missing' }}</strong>
+    </div>
+    <div class="status-line">
+      <span>{{ models.embedding_model }}</span>
+      <strong class="{{ 'status-ok' if models.embedding_present else 'status-warn' }}">{{ 'present' if models.embedding_present else 'missing' }}</strong>
+    </div>
+    <p class="hint">{{ models.detail }}. Models are not used by this build slice, so a green light would be misleading.</p>
+  </div>
+
+  <div class="card diagnostic-card">
+    <h2>Knowledge and ingestion</h2>
+    <div class="status-line"><span>Knowledge revision</span><strong>0</strong></div>
+    <div class="status-line"><span>Document ingestion</span><strong class="status-warn">not available</strong></div>
+    <p class="hint">Document upload, extraction and publication arrive in the next build slice (B2). The landing page and enquiry path do not depend on it.</p>
+  </div>
+</div>
+
+<section class="card" aria-labelledby="checks-title">
+  <h2 id="checks-title">Command-line checks</h2>
+  <p class="muted">Run these from the project directory with the virtual environment active:</p>
+  <pre class="code-block"><code>python -m app.cli check
+python -m app.cli purge-expired</code></pre>
+  <p class="hint">`check` reports configuration, storage, schema and model readiness. `purge-expired` removes readable personal data past its retention time.</p>
+</section>
+{% endblock %}

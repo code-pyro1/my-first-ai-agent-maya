@@ -1,0 +1,8 @@
+# Development and verification dependencies (separate documented group).
+# Resolve with: uv pip compile requirements-dev.in -o requirements-dev.txt
+
+-r requirements.in
+
+pytest
+pytest-cov
+httpx

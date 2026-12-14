@@ -1,0 +1,56 @@
+{% macro enquiry_form(prefix, notice, retention_days) %}
+<form class="enquiry-form" data-enquiry-form novalidate aria-labelledby="{{ prefix }}-form-title">
+  <div data-form-fields>
+    <h2 id="{{ prefix }}-form-title" class="form-title" data-form-title>Send an enquiry</h2>
+
+    <div class="alert alert--error" data-form-error role="alert" hidden></div>
+
+    <div class="field">
+      <label for="{{ prefix }}-name">Your name</label>
+      <input id="{{ prefix }}-name" name="name" type="text" autocomplete="name"
+             maxlength="100" required aria-describedby="{{ prefix }}-name-error">
+      <p class="field-error" id="{{ prefix }}-name-error" data-error-for="name" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="{{ prefix }}-email">Email address</label>
+      <input id="{{ prefix }}-email" name="email" type="email" autocomplete="email"
+             maxlength="254" required aria-describedby="{{ prefix }}-email-hint {{ prefix }}-email-error">
+      <p class="hint" id="{{ prefix }}-email-hint">Checked for format only; this demo does not verify deliverability.</p>
+      <p class="field-error" id="{{ prefix }}-email-error" data-error-for="email" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="{{ prefix }}-enquiry">Your enquiry</label>
+      <textarea id="{{ prefix }}-enquiry" name="enquiry" rows="6" maxlength="5000"
+                required aria-describedby="{{ prefix }}-enquiry-hint {{ prefix }}-enquiry-error"></textarea>
+      <p class="hint" id="{{ prefix }}-enquiry-hint">Describe your organisation, the result you want and the rough scope. Up to 5,000 characters.</p>
+      <p class="field-error" id="{{ prefix }}-enquiry-error" data-error-for="enquiry" hidden></p>
+    </div>
+
+    <p class="notice" id="{{ prefix }}-notice-text">{{ notice }}</p>
+
+    <div class="field field--check">
+      <input id="{{ prefix }}-notice" name="acknowledged_notice" type="checkbox" required
+             aria-describedby="{{ prefix }}-notice-text {{ prefix }}-notice-error">
+      <label for="{{ prefix }}-notice">I understand these details are stored in this demo's admin inbox for review.</label>
+      <p class="field-error" id="{{ prefix }}-notice-error" data-error-for="acknowledged_notice" hidden></p>
+    </div>
+
+    <div class="form-actions" data-submit-row>
+      <button type="submit" class="button" data-submit>Submit enquiry</button>
+      <p class="hint" data-pending hidden>Saving your enquiry…</p>
+    </div>
+  </div>
+
+  <section class="receipt" data-receipt tabindex="-1" hidden aria-live="polite" aria-labelledby="{{ prefix }}-receipt-title">
+    <h3 id="{{ prefix }}-receipt-title">Your enquiry has been saved for the team to review.</h3>
+    <p>Reference: <strong class="receipt__reference" data-receipt-reference></strong></p>
+    <p class="muted">Saved <span data-receipt-time></span>. No email is sent by this demo.</p>
+    <div class="form-actions">
+      <button type="button" class="button button--secondary" data-submit-another>Submit another enquiry</button>
+      <button type="button" class="button button--quiet" data-receipt-back>Back to chat</button>
+    </div>
+  </section>
+</form>
+{% endmacro %}

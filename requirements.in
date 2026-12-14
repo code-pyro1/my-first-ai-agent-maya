@@ -1,0 +1,19 @@
+# StudioGuide runtime dependencies (top-level only).
+# Resolve with: uv pip compile requirements.in -o requirements.txt
+# The pinned set in requirements.txt is the installation truth.
+
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+python-dotenv
+pwdlib[argon2]
+email-validator
+
+# Knowledge ingestion and answering (activated in slices B2–B3).
+numpy
+pypdf
+python-docx
+langchain-ollama
+langchain-core
+langchain-text-splitters

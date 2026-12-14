@@ -1,0 +1,45 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Enquiries — StudioGuide admin{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 id="inbox-heading" tabindex="-1">Enquiries</h1>
+    <p class="muted">Newest first. Only enquiries inside their retention period are shown.</p>
+  </div>
+  <p class="small muted">Reading an enquiry does not change its status.</p>
+</div>
+
+<p class="alert alert--success" data-inbox-flash role="status" hidden></p>
+
+<nav class="filters" aria-label="Filter enquiries by status" data-filters>
+  <a class="filter-link" data-filter="all" href="/admin/enquiries">All <span class="count-pill" data-count="all">–</span></a>
+  <a class="filter-link" data-filter="new" href="/admin/enquiries?status=new">New <span class="count-pill" data-count="new">–</span></a>
+  <a class="filter-link" data-filter="in_progress" href="/admin/enquiries?status=in_progress">In progress <span class="count-pill" data-count="in_progress">–</span></a>
+  <a class="filter-link" data-filter="handled" href="/admin/enquiries?status=handled">Handled <span class="count-pill" data-count="handled">–</span></a>
+</nav>
+
+<div class="alert alert--error" data-inbox-error role="alert" hidden></div>
+<button type="button" class="button button--secondary" data-inbox-retry hidden>Try again</button>
+
+<p data-inbox-loading class="muted" role="status">Loading enquiries…</p>
+
+<div class="empty-state" data-inbox-empty hidden>
+  <h2 data-empty-title>No enquiries yet.</h2>
+  <p data-empty-body>When a visitor submits the enquiry form, the saved record appears here.</p>
+  <a class="button button--secondary" data-empty-action href="/admin/enquiries" hidden>Show all enquiries</a>
+</div>
+
+<ul class="inbox-list" data-inbox-list hidden aria-label="Saved enquiries"></ul>
+
+<div class="pagination" data-pagination hidden>
+  <a class="button button--secondary button--small" data-page-prev href="#" hidden>Previous</a>
+  <p class="small muted" data-page-summary></p>
+  <a class="button button--secondary button--small" data-page-next href="#" hidden>Next</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/admin_inbox.js" defer></script>
+{% endblock %}

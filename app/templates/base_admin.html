@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Administration — StudioGuide{% endblock %}</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/app.css">
+  {% block head %}{% endblock %}
+</head>
+<body class="admin-shell">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="admin-header">
+    <div class="shell admin-header__inner">
+      <a class="brand" href="/admin/enquiries">
+        <span class="brand__mark" aria-hidden="true">ED</span>
+        <span class="brand__name">StudioGuide admin</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Administration">
+        <a href="/admin/documents" {% if page == "documents" %}aria-current="page"{% endif %}>Knowledge</a>
+        <a href="/admin/enquiries" {% if page == "enquiries" %}aria-current="page"{% endif %}>Enquiries</a>
+        <a href="/admin/system" {% if page == "system" %}aria-current="page"{% endif %}>System</a>
+      </nav>
+
+      <div class="inline">
+        <span class="admin-header__who">Signed in as <strong data-admin-username>{{ admin.username }}</strong></span>
+        <button type="button" class="button button--quiet button--small" data-admin-logout>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="alert alert--error" data-shell-error role="alert" hidden></div>
+  </div>
+
+  <main id="main" class="admin-main">
+    <div class="shell">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p><span class="demo-label">Fictional learning demo</span></p>
+      <p>Local administrator area. Enquiries contain personal details; do not share screenshots from this area.</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/common.js" defer></script>
+  <script src="/static/js/admin_common.js" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

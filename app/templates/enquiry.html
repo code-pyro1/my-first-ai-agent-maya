@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_enquiry_form.html" import enquiry_form %}
+
+{% block title %}Make an enquiry — Example Design Studio{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+  <p><a href="/">← Back to the studio</a></p>
+  <h1>Make an enquiry</h1>
+  <p class="lead">
+    Tell us about your organisation and what you need. Your details are saved in this demo's administrator
+    inbox for review; no email is sent.
+  </p>
+</div>
+
+<div class="card">
+  {{ enquiry_form("page", notice, retention_days) }}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/common.js" defer></script>
+<script src="/static/js/visitor.js" defer></script>
+{% endblock %}

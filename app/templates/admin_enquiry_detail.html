@@ -1,0 +1,106 @@
+{% extends "base_admin.html" %}
+
+{% block title %}Enquiry — StudioGuide admin{% endblock %}
+
+{% block content %}
+<p><a href="/admin/enquiries">← Back to enquiries</a></p>
+
+<p data-detail-loading class="muted" role="status">Loading enquiry…</p>
+
+<div class="alert alert--error" data-detail-error role="alert" hidden>
+  <p data-detail-error-text></p>
+  <button type="button" class="button button--secondary button--small" data-detail-reload hidden>Reload current state</button>
+</div>
+<button type="button" class="button button--secondary" data-detail-retry hidden>Try again</button>
+
+<div data-enquiry-detail data-enquiry-id="{{ enquiry_id }}">
+  <div data-detail-content hidden>
+    <div class="page-head">
+      <div>
+        <h1>Enquiry</h1>
+        <p class="muted">Reference: <span class="receipt__reference" data-field="id"></span></p>
+      </div>
+      <span class="badge" data-field="status">—</span>
+    </div>
+
+    <div class="detail-grid">
+      <div class="card">
+        <div class="detail-field">
+          <h2>Name</h2>
+          <p class="detail-field__value" data-field="name"></p>
+        </div>
+
+        <div class="detail-field">
+          <h2>Email</h2>
+          <p class="inline">
+            <span class="detail-field__value" data-field="email"></span>
+            <button type="button" class="button button--secondary button--small" data-copy-email>Copy email</button>
+          </p>
+          <p class="copy-status" data-copy-status role="status"></p>
+        </div>
+
+        <div class="detail-field">
+          <h2>Enquiry</h2>
+          <p class="detail-field__value" data-field="enquiry"></p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h2 class="card-title">Status and actions</h2>
+          <p class="small muted">
+            Current status: <strong data-field="status-text"></strong>. Changes are saved with the record version
+            this page loaded, so a stale tab cannot overwrite a newer change.
+          </p>
+          <div class="stack" data-status-actions></div>
+          <p class="copy-status" data-status-message role="status" tabindex="-1"></p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Record details</h2>
+          <ul class="meta-list">
+            <li><dt>Received</dt><dd data-field="created_at"></dd></li>
+            <li><dt>Last changed</dt><dd data-field="updated_at"></dd></li>
+            <li><dt>Available until</dt><dd data-field="expires_at"></dd></li>
+            <li><dt>Notice version</dt><dd data-field="notice_version"></dd></li>
+          </ul>
+          <p class="hint">Timestamps are stored in UTC and shown in your local time. Status changes do not extend retention.</p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Delete</h2>
+          <p class="small muted">
+            Deletion removes the name, email and enquiry text. A minimal retry record remains until it expires,
+            so an old retry cannot recreate the message.
+          </p>
+          <button type="button" class="button button--danger" data-delete-open>Delete enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<dialog class="panel panel--dialog" data-delete-dialog aria-labelledby="delete-title">
+  <div class="panel__layout">
+    <div class="panel__header">
+      <h2 id="delete-title">Delete this enquiry?</h2>
+    </div>
+    <div class="panel__body">
+      <p>
+        This removes the submitted name, email and enquiry text from the inbox. It cannot be undone, and
+        no copy is sent anywhere.
+      </p>
+      <p class="small muted">Reference: <span class="receipt__reference" data-delete-reference></span></p>
+      <div class="alert alert--error" data-delete-error role="alert" hidden></div>
+      <div class="form-actions">
+        <button type="button" class="button button--secondary" data-delete-cancel>Keep enquiry</button>
+        <button type="button" class="button button--danger" data-delete-confirm>Delete enquiry</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/admin_detail.js" defer></script>
+{% endblock %}

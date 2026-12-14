@@ -1,0 +1,25 @@
+# Local environment and resolved-pin caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Live application data: database, uploads, secret, logs, maintenance lock.
+# Never commit this directory.
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Optional browser-verification tooling
+node_modules/
+
+# Local configuration and secrets
+.env
+.env.local
+secret.key
+
+# macOS
+.DS_Store

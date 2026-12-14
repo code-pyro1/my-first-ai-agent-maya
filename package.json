@@ -1,0 +1,12 @@
+{
+  "name": "my-first-ai-agent-maya-verification",
+  "private": true,
+  "description": "Optional browser verification for My First AI Agent Maya. Not a runtime dependency.",
+  "scripts": {
+    "check:ui": "node scripts/ui-check.js",
+    "check:visual": "node scripts/visual-check.js"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

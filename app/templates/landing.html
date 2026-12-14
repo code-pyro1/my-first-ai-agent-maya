@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% from "_enquiry_form.html" import enquiry_form %}
+
+{% block title %}Example Design Studio — brand, web and product design{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <span class="eyebrow">Brand · Web · Product design</span>
+    <h1 id="hero-title">Websites people can <em>actually</em> understand.</h1>
+    <p class="lead">
+      Example Design Studio is a small, fictional design studio built for this
+      learning demo. We help growing organisations say what they do — clearly,
+      credibly, and in a way visitors can act on.
+    </p>
+    <div class="hero__actions">
+      <button type="button" class="button button--large" data-open-panel="chat">Ask Maya a question</button>
+      <button type="button" class="button button--secondary button--large" data-open-panel="enquiry">Make an enquiry</button>
+    </div>
+    <ul class="hero__points">
+      <li>Answers from the studio&rsquo;s published materials</li>
+      <li>Honest starting prices, confirmed before work begins</li>
+      <li>Every enquiry reviewed by a person — nothing is automatic</li>
+    </ul>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-chat">
+      <div class="hero-chat__head">
+        <span class="hero-chat__avatar">M</span>
+        <span class="hero-chat__who">
+          <strong>Maya</strong>
+          <small><span class="hero-chat__dot"></span> Studio assistant</small>
+        </span>
+      </div>
+      <div class="hero-chat__thread">
+        <div class="chat-msg chat-msg--assistant">Hi there! I&rsquo;m Maya, the studio assistant. What&rsquo;s your name?</div>
+        <div class="chat-msg chat-msg--user">Hi, I&rsquo;m Ada.</div>
+        <div class="chat-msg chat-msg--assistant">Lovely to meet you, Ada! Are you thinking about a new website, or a brand refresh?</div>
+        <div class="chat-msg chat-msg--assistant chat-msg--typing"><span></span><span></span><span></span></div>
+      </div>
+      <div class="hero-chat__bar"><span>Message</span><span class="hero-chat__send">↑</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="section__head">
+    <span class="eyebrow">What we do</span>
+    <h2 id="services-title">Three services, kept deliberately simple.</h2>
+    <p>No long menus, no jargon. Pick the thing you need — Maya can talk it through with you first.</p>
+  </div>
+
+  <div class="service-grid">
+    <article class="card service-card">
+      <span class="service-card__num" aria-hidden="true">01</span>
+      <h3>Brand identity</h3>
+      <p>Names, marks, colour and typography brought together as a usable identity for a growing organisation.</p>
+      <p class="service-card__meta">Typical project · 4–6 weeks</p>
+      <button type="button" class="button button--quiet service-card__cta" data-open-panel="chat">Ask Maya about branding →</button>
+    </article>
+    <article class="card service-card">
+      <span class="service-card__num" aria-hidden="true">02</span>
+      <h3>Website design &amp; development</h3>
+      <p>Clear, responsive websites built around the information visitors actually need to make a decision.</p>
+      <p class="service-card__meta">Starter websites from NGN 350,000</p>
+      <button type="button" class="button button--quiet service-card__cta" data-open-panel="chat">Ask Maya about websites →</button>
+    </article>
+    <article class="card service-card">
+      <span class="service-card__num" aria-hidden="true">03</span>
+      <h3>Product interface design</h3>
+      <p>Interfaces and flows for software products, shaped around real tasks rather than decorative screens.</p>
+      <p class="service-card__meta">Quoted after discovery — scope varies</p>
+      <button type="button" class="button button--quiet service-card__cta" data-open-panel="chat">Ask Maya about product design →</button>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="packages" aria-labelledby="packages-title">
+  <div class="packages">
+    <div class="section__head section__head--light">
+      <span class="eyebrow eyebrow--light">Packages</span>
+      <h2 id="packages-title">Starting prices, said plainly.</h2>
+      <p>These are starting points, not final quotations. The final scope is always confirmed before work begins.</p>
+    </div>
+    <div class="packages__grid">
+      <article class="package-card">
+        <h3>Website Starter</h3>
+        <p class="package-card__price">from NGN 350,000</p>
+        <ul>
+          <li>A clear, responsive website for a small organisation</li>
+          <li>Built around the information your visitors need</li>
+          <li>Published estimate: 15–20 business days</li>
+        </ul>
+        <p class="hint">After required content and approvals are received.</p>
+        <button type="button" class="button" data-open-panel="chat">Ask Maya about Starter</button>
+      </article>
+      <article class="package-card">
+        <h3>Website Growth</h3>
+        <p class="package-card__price">from NGN 850,000</p>
+        <ul>
+          <li>A larger website as your organisation grows</li>
+          <li>More room for services, pages and content</li>
+          <li>Typically 4–6 weeks</li>
+        </ul>
+        <p class="hint">Timelines depend on content readiness and approvals.</p>
+        <button type="button" class="button button--secondary" data-open-panel="enquiry">Enquire about Growth</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="section__head">
+    <span class="eyebrow">How it works</span>
+    <h2 id="process-title">A short conversation first. Always.</h2>
+  </div>
+  <ol class="process-grid">
+    <li class="process-step">
+      <span class="process-step__num">1</span>
+      <h3>Say hello</h3>
+      <p>Chat with Maya here, or send a short enquiry. Tell us what you&rsquo;re hoping for, in your own words.</p>
+    </li>
+    <li class="process-step">
+      <span class="process-step__num">2</span>
+      <h3>Discovery conversation</h3>
+      <p>Every project starts with a short discovery conversation about your goals, audience and content.</p>
+    </li>
+    <li class="process-step">
+      <span class="process-step__num">3</span>
+      <h3>Scope confirmed</h3>
+      <p>We confirm the final scope — and the real price — before any work begins. No surprises later.</p>
+    </li>
+    <li class="process-step">
+      <span class="process-step__num">4</span>
+      <h3>Design &amp; build</h3>
+      <p>We design and build around your content and approvals, keeping you in the loop as it takes shape.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="about-grid">
+    <div>
+      <span class="eyebrow">Why us</span>
+      <h2 id="about-title">For organisations that need to be understood.</h2>
+      <p class="lead">
+        Plenty of small organisations do excellent work behind a website that
+        undersells them. We fix that — plain language, honest prices, and
+        design that makes the next step obvious.
+      </p>
+      <div class="hero__actions">
+        <button type="button" class="button" data-open-panel="chat">Say hello to Maya</button>
+      </div>
+    </div>
+    <ul class="principles">
+      <li>
+        <strong>Clear words first.</strong>
+        <span>If a visitor can&rsquo;t understand it, beautiful won&rsquo;t save it.</span>
+      </li>
+      <li>
+        <strong>Honest starting prices.</strong>
+        <span>You&rsquo;ll see what things cost before anyone asks you to commit.</span>
+      </li>
+      <li>
+        <strong>A person reviews every enquiry.</strong>
+        <span>Maya can answer questions, but the team reads and replies personally.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--cta" aria-labelledby="cta-title">
+  <div class="cta-band">
+    <h2 id="cta-title">Not sure where to start? Say hello to Maya.</h2>
+    <p>
+      Tell her what you&rsquo;re thinking about — a new website, a brand refresh,
+      or just a rough idea. She&rsquo;ll answer from the studio&rsquo;s published
+      materials, or point you to the enquiry form when a person is better.
+    </p>
+    <div class="cta-band__actions">
+      <button type="button" class="button button--light button--large" data-open-panel="chat">Chat with Maya</button>
+      <button type="button" class="button button--outline-light button--large" data-open-panel="enquiry">Make an enquiry</button>
+    </div>
+    <p class="cta-band__note">A local learning demo — enquiries are stored only in the admin inbox on this computer.</p>
+  </div>
+</section>
+
+<dialog class="panel" id="assistant-panel" aria-labelledby="panel-title">
+  <div class="panel__layout">
+    <div class="panel__header">
+      <h2 id="panel-title">Maya · Studio assistant</h2>
+      <div class="panel__header-actions">
+        <button type="button" class="panel__header-action" data-chat-new aria-label="Start a new conversation" hidden>New</button>
+        <button type="button" class="icon-button" data-close-panel aria-label="Close assistant">×</button>
+      </div>
+    </div>
+
+    <div class="panel__body panel__body--chat" data-panel-view="chat">
+      <div class="chat-transcript" data-chat-transcript aria-live="polite" aria-label="Conversation"></div>
+
+      <div class="chat-error" data-chat-error role="alert" hidden></div>
+
+      <form class="chat-composer" data-chat-form novalidate>
+        <label class="visually-hidden" for="chat-question">Message Maya</label>
+        <textarea id="chat-question" name="question" rows="1" maxlength="2000" placeholder="Message"></textarea>
+        <button type="submit" class="chat-send" data-chat-send aria-label="Send message" disabled>↑</button>
+      </form>
+    </div>
+
+    <div class="panel__body panel__body--form" data-panel-view="enquiry" hidden>
+      <button type="button" class="button button--quiet" data-panel-back>← Back to chat</button>
+      <h2 id="panel-enquiry-title">Make an enquiry</h2>
+      {{ enquiry_form("panel", notice, retention_days) }}
+    </div>
+  </div>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/common.js" defer></script>
+<script src="/static/js/visitor.js" defer></script>
+{% endblock %}
